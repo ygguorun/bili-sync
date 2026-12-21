@@ -86,6 +86,9 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # 标签指向的上游提交可能改动 .github/workflows，需要带 workflows 权限的 PAT
+          token: ${{ secrets.MY_PAT }}
+          persist-credentials: true
 
       - name: 下载产物
         uses: actions/download-artifact@v8
@@ -95,7 +98,7 @@ jobs:
 
       - name: 推送标签并发布
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.MY_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           TAG: ${{ matrix.tag }}
           SHA: ${{ matrix.sha }}
